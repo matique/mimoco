@@ -15,7 +15,7 @@ module Minitest
 
       def public_methods(expected)
         check_equal expected,
-          delete_methods(:public_instance_methods)
+          defined_methods(:public_instance_methods)
       end
     end
   end

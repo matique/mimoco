@@ -41,7 +41,7 @@ module Minitest
       end
 
       def class_methods(expected)
-        check_equal expected, delete_methods(:methods)
+        check_equal expected, defined_methods(:methods)
       end
 
       def call_class_methods(methods)
@@ -61,7 +61,7 @@ module Minitest
         [@where, msg].compact.join(": ")
       end
 
-      def delete_methods(which)
+      def defined_methods(which)
         @klass.public_send(which, false).map(&:to_sym) - @ignore
       end
     end

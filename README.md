@@ -48,8 +48,9 @@ class ModelsTest < Minitest::Test
   end
 end
 ```
-############## see below; as a list
+
 The following checks are available:
+
 - `valid`: Check one valid parameter set.
 - `valids`: Check multiple valid parameter sets.
 - `invalid`: Check one invalid parameter set.
@@ -61,10 +62,13 @@ The following checks are available:
 - `call_public_methods`: Call specified instance methods
    and check their return values.
 
+Method checks consider methods defined directly on the specified class,
+excluding inherited methods.
+
 Both `valids` and `invalids` accept arrays of hashes.
 
 `call_public_methods` requires either a `valid` item
-or at least one entry in `valids.
+or at least one entry in `valids`.
 *MiMoCo* uses these parameters to instantiate a model
 before calling the specified methods.
 Each method is expected to return a non-nil value.
