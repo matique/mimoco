@@ -1,4 +1,4 @@
-# Mimoco â Quick Guide
+# Mimoco &mdash; Quick Guide
 
 *Mimoco* is a lightweight Minitest extension
 for checking Rails models and controllers.

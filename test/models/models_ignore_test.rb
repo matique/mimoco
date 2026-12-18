@@ -1,33 +1,32 @@
 require "test_helper"
-require "mimoco"
 
-class ModelsIgnoreTest < Minitest::Test
-  def test_no_ignore_class_methods
+class ModelsIgnoreTest < Minitest::Spec
+  it "detects class methods when none are ignored" do
     models = {Order => {class_methods: %i[class_method]}}
     check_models models
   end
 
-  def test_ignore_class_methods
+  it "excludes ignored class methods" do
     models = {Order => {class_methods: %i[]}}
     check_models models, ignore_methods: :class_method
   end
 
-  def test_no_ignore_public_methods
+  it "detects public methods when none are ignored" do
     models = {Order => {public_methods: %i[public_method]}}
     check_models models
   end
 
-  def test_ignore_public_methods
+  it "excludes ignored public methods" do
     models = {Order => {public_methods: %i[]}}
     check_models models, ignore_methods: :public_method
   end
 
-  def test_controllers_no_ignore_class_methods
+  it "detects controller class methods when none are ignored" do
     controllers = {OrdersController => {class_methods: %i[class_method]}}
     check_controllers controllers
   end
 
-  def test_controllers_ignore_class_methods
+  it "excludes ignored controller class methods" do
     controllers = {OrdersController => {class_methods: %i[]}}
     check_controllers controllers, ignore_methods: :class_method
   end

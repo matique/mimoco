@@ -1,13 +1,12 @@
 require "test_helper"
-require "mimoco"
 
-class ModelsTest < Minitest::Test
-  def test_valid
+class ModelsValidTest < Minitest::Spec
+  it "accepts valid parameters" do
     models = {Order => {valid: {name: "Name", qty: 123}}}
     check_models models
   end
 
-  def test_valids
+  it "accepts multiple valid parameter sets" do
     models = {
       Order => {
         valids: [
@@ -19,12 +18,12 @@ class ModelsTest < Minitest::Test
     check_models models
   end
 
-  def test_invalid
+  it "rejects invalid parameters" do
     models = {Order => {invalid: {qty: :abc}}}
     check_models models
   end
 
-  def test_invalids
+  it "rejects multiple invalid parameter sets" do
     models = {
       Order => {
         invalids: [

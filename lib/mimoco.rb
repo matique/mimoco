@@ -1,23 +1,23 @@
 require "minitest"
-require "mimoco_base"
-require "mimoco_valid"
-require "mimoco_models"
-require "mimoco_controllers"
+
+require "mimoco/version"
+require "mimoco/base"
+require "mimoco/models"
+require "mimoco/controllers"
 
 module Minitest
   module Checks
-    def check_models(data, ignore_methods: nil)
-      Models.run data, self, ignore_methods
+    IGNORE_MODEL = %i[column_headers]
+    IGNORE_CONTROLLER = %i[]
+
+    def check_models(data, ignore_methods: IGNORE_MODEL)
+      Models.run(data, self, ignore_methods)
     end
 
-    def check_controllers(data, ignore_methods: nil)
-      Controllers.run data, self, ignore_methods
+    def check_controllers(data, ignore_methods: IGNORE_CONTROLLER)
+      Controllers.run(data, self, ignore_methods)
     end
-
-    class ValidMissingError < StandardError; end
-  end
-
-  class Test
-    include Checks
   end
 end
+
+Minitest::Test.include Minitest::Checks

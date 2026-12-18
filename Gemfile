@@ -4,9 +4,15 @@ gemspec
 gem "rails"
 
 group :test do
-  gem "cuco"
+  gem "combustion"
+  gem "minitest"
+  gem "minitest-spec-rails"
   gem "ricecream", require: false
   gem "simplecov", require: false
   gem "sqlite3"
+end
+
+group :development do
+  gem "cuco", require: false
   gem "standard", require: false
 end

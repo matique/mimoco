@@ -45,4 +45,27 @@ class OrdersControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to orders_url
   end
+
+  it "excludes ignored controller public methods" do
+    klass = Class.new do
+      def public_method = true
+      def another_public_method = true
+    end
+
+    check_controllers(
+      {klass => {public_methods: []}},
+      ignore_methods: %i[public_method another_public_method]
+    )
+  end
+
+  it "raises an error when valid parameters are missing" do
+    assert_raises(Minitest::Checks::MissingValidError) do
+      check_models({
+        Order => {
+          call_public_methods: %i[public_method],
+          valids: []
+        }
+      })
+    end
+  end
 end
