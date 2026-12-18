@@ -24,35 +24,16 @@ class ControllersTest < ActionDispatch::IntegrationTest
   end
 
   it "calls controller class methods" do
-    controllers = {
-      OrdersController => {
+    klass = Class.new do
+      def self.class_method = true
+    end
+
+    check_controllers({
+      klass => {
+        class_methods: %i[class_method],
         call_class_methods: %i[class_method]
       }
-    }
-
-    check_controllers controllers
-  end
-
-  it "detects missing controller methods" do
-    controllers = {
-      OrdersController => {
-        respond_to: %i[unknown_method]
-      }
-    }
-
-    assert_raises(Minitest::Assertion) do
-      check_controllers controllers
-    end
-  end
-
-  it "raises an error for unknown checks" do
-    error = assert_raises(ArgumentError) do
-      check_controllers({
-        OrdersController => {unknown_check: []}
-      })
-    end
-
-    assert_match "Unknown check:", error.message
+    })
   end
 
   it "rejects controller class methods returning nil" do
@@ -65,5 +46,27 @@ class ControllersTest < ActionDispatch::IntegrationTest
         klass => {call_class_methods: %i[class_method]}
       })
     end
+  end
+
+  it "rejects missing controller methods" do
+    klass = Class.new do
+      def existing_method = true
+    end
+
+    assert_raises(Minitest::Assertion) do
+      check_controllers({
+        klass => {respond_to: %i[missing_method]}
+      })
+    end
+  end
+
+  it "raises an error for unknown checks" do
+    error = assert_raises(ArgumentError) do
+      check_controllers({
+        OrdersController => {unknown_check: []}
+      })
+    end
+
+    assert_match "Unknown check:", error.message
   end
 end

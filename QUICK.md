@@ -1,19 +1,9 @@
 # Mimoco &mdash; Quick Guide
 
-*Mimoco* is a lightweight Minitest extension
+*MiMoCo* is a lightweight Minitest extension
 for checking Rails models and controllers.
 
 **Test the essentials. Trust the rest.**
-
-## Installation
-
-Add to your Gemfile:
-
-~~~ruby
-group :test do
-  gem "mimoco"
-end
-~~~
 
 ## Setup
 
@@ -23,10 +13,12 @@ In `test/test_helper.rb`:
 require "mimoco"
 ~~~
 
-*Mimoco* automatically extends `Minitest::Test` with:
+*MiMoCo* automatically extends `Minitest::Test` with helper methods:
 
-- check_models
-- check_controllers
+- `check_models`
+- `check_controllers`
+
+No additional configuration is necessary.
 
 ## Models
 
@@ -54,9 +46,12 @@ check_models({
 | `invalid`             | Check one invalid parameter set |
 | `invalids`            | Check multiple invalid parameter sets |
 | `class_methods`       | Check expected class methods |
-| `call_class_methods`  | Call class methods and check non-nil results |
+| `call_class_methods`  | Call class methods and check for non-nil results |
 | `public_methods`      | Check expected public instance methods |
-| `call_public_methods` | Call instance methods and check non-nil results |
+| `call_public_methods` | Call instance methods and check for non-nil results |
+
+Method comparisons include only methods defined directly
+on the specified class, excluding inherited methods.
 
 ### Multiple models
 
@@ -107,14 +102,21 @@ check_controllers({
 | :---- | :---------- |
 | `respond_to`         | Check selected controller instance methods |
 | `class_methods`      | Check expected class methods |
-| `call_class_methods` | Call class methods and check non-nil results |
+| `call_class_methods` | Call class methods and check for non-nil results |
 | `public_methods`     | Check expected public instance methods |
+
+`respond_to` checks whether a controller instance responds
+to the selected methods, including inherited methods.
+
+`public_methods` checks public instance methods defined directly on
+the controller class.
 
 ## Ignoring methods
 
-Some methods may not need to be checked.
+Rails and other libraries may introduce additional methods
+that you don't want to include in method comparisons.
 
-Use ignore_methods:
+Use `ignore_methods`:
 
 ~~~ruby
 check_models models, ignore_methods: :column_headers
@@ -132,26 +134,27 @@ Controllers have no default ignored methods.
 
 ## Assertions
 
-Mimoco uses Minitest assertions internally.
+*MiMoCo* uses Minitest assertions internally.
 
 - Expected method lists are compared.
 - Valid parameters must produce valid models.
 - Invalid parameters must produce invalid models.
-- Called methods must not return nil.
+- Called methods must not return `nil`.
 
-Methods returning false are accepted.
+Methods returning `false` are accepted;
+methods returning `nil` fail the assertion.
 
 ## Errors
 
-Mimoco raises:
+*MiMoCo* raises:
 
 - `ArgumentError` for unknown checks.
-- `Minitest::Checks::MissingValidError` when call_public_methods
+- `Minitest::Checks::MissingValidError` when `call_public_methods`
    has no valid parameters.
 
 ## Philosophy
 
-Mimoco deliberately keeps testing simple.
+*MiMoCo* deliberately keeps testing simple.
 
 Test model validity, public interfaces, and essential method behavior.
 

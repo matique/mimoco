@@ -89,4 +89,47 @@ class ModelsTest < Minitest::Spec
 
     check_models models
   end
+
+  it "accepts methods returning false" do
+    klass = Class.new(ActiveRecord::Base) do
+      self.table_name = "orders"
+
+      def self.class_method = false
+      def public_method = false
+    end
+
+    check_models({
+      klass => {
+        valid: {name: "Name", qty: 123},
+        call_class_methods: %i[class_method],
+        call_public_methods: %i[public_method]
+      }
+    })
+  end
+
+  it "rejects methods returning nil" do
+    klass = Class.new(ActiveRecord::Base) do
+      self.table_name = "orders"
+
+      def self.class_method = nil
+      def public_method = nil
+    end
+
+    assert_raises(Minitest::Assertion) do
+      check_models({
+        klass => {
+          call_class_methods: %i[class_method]
+        }
+      })
+    end
+
+    assert_raises(Minitest::Assertion) do
+      check_models({
+        klass => {
+          valid: {name: "Name", qty: 123},
+          call_public_methods: %i[public_method]
+        }
+      })
+    end
+  end
 end

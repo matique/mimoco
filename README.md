@@ -10,20 +10,22 @@
 by specifying repetitive model and controller checks in a single table.
 
 
-Mimoco doesn't replace the "assert"s of Minitest.
+*MiMoCo* doesn't replace Minitest assertions.
 It provides quick, lightweight checks rather than replacing
-your regular Minitest assertions.
-Still, it has demonstrated to be useful, in particular,
-to detect code changes which often went unseen.
+your regular assertions.
+
+It is particularly useful for detecting code changes
+that might otherwise go unnoticed.
 
 ## Installation
 
-As usual:
-```ruby
-# Gemfile
-gem "mimoco"
-```
-and run "bundle install".
+Add to your Gemfile:
+
+~~~ruby
+group :test do
+  gem "mimoco"
+end
+~~~
 
 ## Usage for Models
 
@@ -65,19 +67,23 @@ The following checks are available:
 Method checks consider methods defined directly on the specified class,
 excluding inherited methods.
 
+The `respond_to` check uses Ruby's normal method availability rules.
+
 Both `valids` and `invalids` accept arrays of hashes.
 
-`call_public_methods` requires either a `valid` item
-or at least one entry in `valids`.
-*MiMoCo* uses these parameters to instantiate a model
-before calling the specified methods.
-Each method is expected to return a non-nil value.
+`call_public_methods` requires valid parameters to instantiate a model.
+You can provide either `valid` or `valids`.
+When both are provided, `valid` takes precedence.
+
+When using valids, the first parameter set is used.
+
+Each called method must return a non-nil value.
+Returning `false` is accepted.
 
 ## Usage for Controllers
 
 ```ruby
 require "test_helper"
-require "mimoco"
 
 class ControllersTest < ActionDispatch::IntegrationTest
   def test_some
@@ -98,12 +104,10 @@ end
 
 The following checks are available:
 
-- `respond_to`: checks whether a newly instantiated controller
-   responds to the specified methods.
+- `respond_to`: checks whether an instance responds to a method.
 - `class_methods`: checks the controller's class methods.
-- `call_class_methods`: invokes class methods and
-   checks that their return values aren't nil.
-- `public_methods`: checks the controller's public instance methods.
+- `call_class_methods`: checks methods defined directly on the controller class object.
+- `public_methods`: checks methods defined directly on the controller class.
 
 Note that `respond_to` checks Ruby method availability,
 not HTTP responses or controller action behavior.
@@ -114,6 +118,8 @@ Rails and other libraries may add public methods
 to models and controllers (e.g. column_headers).
 
 *MiMoCo* ignores `column_headers` by default when checking models.
+Controllers have no default ignored methods.
+
 Additional methods can be ignored using ignore_methods:
 
 ~~~ruby
@@ -124,7 +130,7 @@ check_controllers controllers,
 ~~~
 
 Ignored methods are excluded from both class
-and public instance method checks.
+and public instance method comparisons.
 
 **What should exist, what should work,
 and what should be valid &emdash; all in one table.**

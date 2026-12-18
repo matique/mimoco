@@ -1,15 +1,21 @@
-lib = File.expand_path("../lib", __FILE__)
-$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 require "mimoco/version"
+
+#lib = File.expand_path("../lib", __FILE__)
+#$LOAD_PATH.unshift(lib) unless $LOAD_PATH.include?(lib)
 
 Gem::Specification.new do |s|
   s.name = "mimoco"
   s.version = Mimoco::VERSION
   s.platform = Gem::Platform::RUBY
-  s.summary = "Mimoco: some minitests for models and controllers"
-  s.description = "Some testing for models and controllers"
+  s.summary = "Lightweight Minitest checks for Rails models and controllers"
+  s.description = <<~EOS
+    MiMoCo is a lightweight Minitest extension for checking
+    Rails model validity, controller interfaces, and method behavior.
+  EOS
+
   s.authors = ["Dittmar Krall"]
   s.email = ["dittmar.krall@matiq.com"]
+
   s.homepage = "https://github.com/matique/mimoco"
   s.license = "MIT"
 
