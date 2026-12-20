@@ -133,7 +133,7 @@ Ignored methods are excluded from both class
 and public instance method comparisons.
 
 **What should exist, what should work,
-and what should be valid &emdash; all in one table.**
+and what should be valid &mdash; all in one table.**
 
 ## License
 
